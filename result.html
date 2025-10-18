@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CamErraa - Preview</title>
+
+    <!-- Panggil CSS -->
+    <link rel="stylesheet" href="result.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <img src="asset/logo.png" alt="Logo CamErraa" class="logo" />
+    </header>
+
+    <!-- Container Preview -->
+    <main class="preview-container">
+      <!-- tombol navigasi sebelumnya -->
+      <button id="prevFrame" class="nav-btn" type="button">
+        <img src="asset/prev.png" alt="Sebelumnya" />
+      </button>
+
+      <!-- wrapper untuk slide -->
+      <div class="preview-wrapper">
+        <div class="preview-slide active">
+          <img src="asset/preview-1.png" alt="Frame 1" />
+        </div>
+        <div class="preview-slide">
+          <img src="asset/preview-2.png" alt="Frame 2" />
+        </div>
+        <div class="preview-slide">
+          <img src="asset/preview-3.png" alt="Frame 3" />
+        </div>
+      </div>
+
+      <!-- tombol navigasi berikutnya -->
+      <button id="nextFrame" class="nav-btn" type="button">
+        <img src="asset/next.png" alt="Berikutnya" />
+      </button>
+    </main>
+
+    <!-- Tombol aksi -->
+    <footer class="action-btns">
+      <button id="back" class="btn" type="button">Kembali</button>
+      <button id="download" class="btn" type="button">Download</button>
+    </footer>
+
+    <!-- overlay download -->
+    <div id="downloadOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="overlay-box">
+        <p id="download-status">Sedang memproses...</p>
+      </div>
+    </div>
+
+    <!-- Panggil JS -->
+    <script src="result.js"></script>
+  </body>
+</html>

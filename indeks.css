@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #c5f6f7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header */
+header {
+  width: 100%;
+  background: #328c7f;
+  color: white;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  padding-left: 40px;
+  display: flex;
+  align-items: center;
+}
+
+header img {
+  height: 35px;
+  margin-right: 10px;
+}
+
+/* Layout utama */
+.container {
+  display: flex;
+  width: 1440px;
+  height: calc(100vh - 60px);
+}
+
+/* Kolom foto kiri & kanan */
+.photo-column {
+  width: 120px;
+  background: #25695f;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  padding: 5px 12px;
+}
+
+.photo-column img {
+  width: 100%;
+  margin: 10px 80;
+  padding: 8px 2px;
+  border-radius: 2px;
+}
+
+/* Animasi scroll */
+@keyframes scroll-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes scroll-up {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.scroll-down {
+  animation: scroll-down 10s linear infinite;
+}
+
+.scroll-up {
+  animation: scroll-up 10s linear infinite;
+}
+
+/* Konten tengah */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.main-content .logo {
+  width: 250px;
+  margin-bottom: 40px;
+}
+
+.main-content button {
+  background: #2a8a87;
+  color: white;
+  padding: 12px 60px;
+  font-size: 28px;
+  font-weight: 700;
+  border: #25695f solid 2px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+.main-content p {
+  max-width: 400px;
+  font-size: 14px;
+  color: #333;
+}

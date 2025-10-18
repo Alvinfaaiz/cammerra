@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>CamErraa - Kamera</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- tetap ada link CSS -->
+    <link rel="stylesheet" href="camera.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <img src="asset/logo.png" alt="Logo CamErraa" />
+    </header>
+
+    <!-- Main container -->
+    <div class="camera-container">
+      <!-- Bagian Efek (kiri) -->
+      <aside class="effects">
+        <h3>Efek Foto</h3>
+
+        <div class="effect-list">
+          <div class="effect">
+            <img src="asset/1.jpg" alt="Efek Blacky" />
+            <span>Blacky</span>
+          </div>
+          <div class="effect">
+            <img src="asset/1.jpg" alt="Efek Retro" />
+            <span>Retro</span>
+          </div>
+          <div class="effect">
+            <img src="asset/1.jpg" alt="Efek Bright" />
+            <span>Bright</span>
+          </div>
+        </div>
+
+        <button id="show-all" type="button">Tampilkan Semua</button>
+      </aside>
+
+      <!-- Bagian Kamera (tengah) -->
+      <main class="camera">
+        <video id="video" autoplay playsinline></video>
+
+        <!-- tambahan: hidden canvas untuk capture -->
+        <canvas id="hiddenCanvas" width="640" height="480" style="display: none"></canvas>
+
+        <button id="capture" class="capture-btn" type="button" aria-label="Ambil Foto">
+          <img src="asset/btn-kamera.png" alt="Tombol ambil foto" />
+        </button>
+      </main>
+
+      <!-- Bagian Opsi / Preview (kanan) -->
+      <aside class="options">
+        <select id="photo-count" name="photo-count">
+          <option value="3">3 Foto</option>
+          <option value="4">4 Foto</option>
+          <option value="5">5 Foto</option>
+        </select>
+
+        <div class="layout-preview">
+          <div class="slot" data-index="0" aria-label="Slot foto 1"></div>
+          <div class="slot" data-index="1" aria-label="Slot foto 2"></div>
+          <div class="slot" data-index="2" aria-label="Slot foto 3"></div>
+        </div>
+
+        <button id="preview" type="button">Preview ➜</button>
+      </aside>
+    </div>
+
+    <!-- Overlay Tampilkan Semua Efek -->
+    <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="overlay-content">
+        <h2>Pilih Efek</h2>
+        <div class="overlay-effects">
+          <div class="effect"><img src="asset/1.jpg" alt="Blacky" /><span>Blacky</span></div>
+          <div class="effect"><img src="asset/1.jpg" alt="Retro" /><span>Retro</span></div>
+          <div class="effect"><img src="asset/1.jpg" alt="Bright" /><span>Bright</span></div>
+          <div class="effect"><img src="asset/1.jpg" alt="Soft" /><span>Soft</span></div>
+          <div class="effect"><img src="asset/1.jpg" alt="Soft2" /><span>Soft2</span></div>
+          <div class="effect"><img src="asset/1.jpg" alt="Soft3" /><span>Soft3</span></div>
+          <div class="effect"><img src="asset/1.jpg" alt="Soft4" /><span>Soft4</span></div>
+          <div class="effect"><img src="asset/1.jpg" alt="Soft5" /><span>Soft5</span></div>
+          <!-- tambahkan efek lain di sini -->
+        </div>
+        <!-- tambahan tombol close -->
+        <button id="close-overlay" type="button">Tutup</button>
+      </div>
+    </div>
+
+    <!-- tetap ada link ke JS -->
+    <script src="camera.js"></script>
+  </body>
+</html>

@@ -1,0 +1,245 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #c5f6f7;
+}
+
+/* Header */
+header {
+  width: 100%;
+  background: #328c7f;
+  color: white;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  padding-left: 40px;
+  display: flex;
+  align-items: center;
+}
+
+header img {
+  height: 35px;
+  margin-right: 10px;
+}
+
+.camera-container {
+  display: flex;
+  padding-top: 40px;
+  padding-left: 90px;
+  height: 80vh; /* biar full tinggi layar */
+  box-sizing: border-box;
+  gap: 40px; /* jarak antar efek, kamera, preview */
+  align-items: center; /* konten vertikal rata tengah */
+}
+
+/* Efek */
+.effects {
+  width: 15%;
+  background: #fff;
+  padding: 15px 0px;
+  border-radius: 10px;
+  margin-right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.effect-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center horizontal */
+  gap: 20px;
+}
+
+.effect {
+  position: relative;
+}
+.effects h3 {
+  text-align: center; /* teks di tengah */
+  margin: 0; /* hapus jarak default */
+  margin-bottom: 12px; /* kasih sedikit jarak ke bawah biar rapi */
+  font-size: 16px; /* boleh sesuaikan */
+}
+
+.effect img,
+.slot {
+  width: 78%;
+  aspect-ratio: 4 / 3; /* proporsi foto 4:3 */
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+  object-fit: cover; /* biar gambar tidak gepeng */
+}
+.effect span {
+  width: 78%;
+  position: absolute;
+  bottom: 0px;
+
+  left: 50%; /* mulai dari tengah parent */
+  transform: translateX(-50%); /* geser balik 50% supaya rata tengah */
+
+  font-size: 12px;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 0px;
+  border-radius: 0px 0px 8px 8px;
+  text-align: center; /* teksnya juga rata tengah */
+}
+
+#show-all {
+  width: 90%;
+  padding: 10px;
+  background: #2a8a87;
+  color: white;
+  border: #2a8a87;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease;
+  margin-top: 25px;
+}
+
+/* Kamera */
+.camera {
+  width: 20%;
+  flex: 0 0 55%; /* kecilin lebar kamera jadi 55% dari container */
+  background: white;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* dorong konten ke atas */
+  padding: 20px 2px 118px 2px;
+  position: relative;
+}
+
+.camera video {
+  max-width: 68%;
+  max-height: auto;
+  border-radius: 8px;
+}
+
+.capture-btn {
+  position: absolute;
+  bottom: 15px;
+  background: red; /* hilangkan background merah */
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.capture-btn img {
+  width: 50px; /* sesuaikan ukuran icon */
+  height: 50px;
+}
+
+.capture-btn:hover {
+  transform: scale(1.02);
+  color: #2a8a87;
+}
+
+/* Opsi kanan */
+.options {
+  width: 15%;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.layout-preview {
+  width: 90%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 23px; /* kurangi gap antar preview */
+  margin: 15px 0;
+  align-items: center;
+}
+.slot {
+  width: 85%;
+  aspect-ratio: 4/3;
+  border: 2px solid #2a8a87;
+  border-radius: 6px;
+  background: #eee;
+}
+#preview {
+  width: 100%;
+  padding: 10px;
+  background: #2a8a87;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+#preview:hover {
+  background: #20625f;
+}
+/* Overlay semua efek */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 85%;
+  max-height: 85%;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Judul di tengah */
+.overlay-content h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Grid efek 4 kolom */
+.overlay-effects {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.overlay-effects .effect {
+  position: relative;
+  text-align: center;
+}
+
+.overlay-effects .effect img {
+  width: 85%;
+  border-radius: 8px;
+}
+
+.overlay-effects .effect span {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 0 0 8px 8px;
+  width: 81%;
+  text-align: center;
+}
